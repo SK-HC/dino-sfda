@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/ppp/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/85044856-093b-4c38-baae-2bed64fd24bb/ab55a89d-bc0f-4c24-b005-278af5c170f4/skills/docx/**)",
+      "Bash(extract-text \"/Users/ppp/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_kjh557kcw2cz21_475b/msg/file/2026-05/PRL_SFOD_DINOv2_Relation_Distillation_Proposal.docx\")",
+      "Bash(python scripts/office/unpack.py \"/Users/ppp/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_kjh557kcw2cz21_475b/msg/file/2026-05/PRL_SFOD_DINOv2_Relation_Distillation_Proposal.docx\" /tmp/proposal_unpacked/)",
+      "Bash(pip install *)",
+      "Bash(pandoc /tmp/proposal_unpacked/word/document.xml -f docx -t markdown)",
+      "Bash(python -c \"import xml.etree.ElementTree as ET; print\\('fallback needed'\\)\")",
+      "Bash(pandoc /tmp/proposal_unpacked/word/document.xml -f docx-raw_html -t plain)",
+      "Bash(python3 -c \"import torch, torchvision; print\\('torch', torch.__version__, 'tv', torchvision.__version__\\); print\\('mps', torch.backends.mps.is_available\\(\\)\\); print\\('cuda', torch.cuda.is_available\\(\\)\\)\")",
+      "Bash(python3 -c \"import timm; print\\('timm', timm.__version__\\)\")",
+      "Bash(python3 -c \"import xformers; print\\('xformers ok'\\)\")",
+      "Bash(python3 -c \"import timm; print\\([m for m in timm.list_models\\('*dinov2*'\\)][:12]\\)\")",
+      "Read(//opt/homebrew/Caskroom/miniforge/base/**)",
+      "Read(//Users/ppp/**)",
+      "Bash(python3 -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(pip3 show *)",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/python -c 'import torch,torchvision; print\\('\\\\''torch'\\\\'',torch.__version__,'\\\\''tv'\\\\'',torchvision.__version__\\); print\\('\\\\''mps'\\\\'',torch.backends.mps.is_available\\(\\)\\)')",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/python -c 'import timm; print\\('\\\\''timm'\\\\'',timm.__version__\\)')",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/python /tmp/smoke_frd.py)",
+      "Bash(sed -i '' 's|cfg.DINO.CACHE_DIR = CACHE|cfg.MODEL.DEVICE = \"cpu\"\\\\ncfg.DINO.CACHE_DIR = CACHE|' /tmp/integ_frd.py)",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/python /tmp/integ_frd.py)",
+      "Bash(awk '{print $2, $10}')",
+      "Bash(pkill -f integ_frd)",
+      "Bash(sed -i '' 's|cfg.SOURCE_FREE.TYPE = True|cfg.SOURCE_FREE.TYPE = True\\\\ncfg.DATALOADER.NUM_WORKERS = 0|' /tmp/integ_frd.py)",
+      "Bash(nohup /opt/miniconda3/envs/irg_sfda/bin/python -u /tmp/integ_frd.py)",
+      "Bash(echo \"launched pid $!\")",
+      "Read(//tmp/**)",
+      "Bash(python3 -)",
+      "Bash(echo \"launched $!\")",
+      "Bash(/opt/miniconda3/bin/python -u /tmp/test_dino.py)",
+      "Bash(timeout 90 /opt/miniconda3/bin/python -u -c ' *)",
+      "Bash(/opt/miniconda3/bin/python -u -c ' *)",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/pip install *)",
+      "Bash(/opt/miniconda3/envs/irg_sfda/bin/python -u -c ' *)",
+      "Bash(nohup /opt/miniconda3/envs/irg_sfda/bin/python -u tools/visualize_dino_alignment.py --config-file configs/sfda/sfda_foggy_frd.yaml --model-dir ./source_model/cityscape_baseline/model_final.pth --output ./dino_vis --num 6 --device cpu)"
+    ]
+  }
+}
